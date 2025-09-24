@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Kinopoisker",
-  "version": "1.0",
+  "version": "1.1",
   "description": "Показывает *зеркала* Kinopoisk на страницах фильмов",
   "permissions": [
     "storage",
