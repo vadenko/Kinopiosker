@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Kinopoisker",
+  "version": "1.0",
+  "description": "Показывает *зеркала* Kinopoisk на страницах фильмов",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://www.kinopoisk.ru/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["https://www.kinopoisk.ru/film/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Настройки зеркал Kinopoisk"
+  },
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kinopoisker</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 400px;
+            min-height: 600px;
+            background: white;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: #333;
+            overflow: hidden;
+        }
+
+        .container {
+            padding: 24px;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 24px;
+        }
+
+        .header h1 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #f50;
+        }
+
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+            line-height: 1.4;
+        }
+
+        .mirrors-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .add-btn {
+            background: #f50;
+            border: none;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .add-btn:hover {
+            background: #ff6600;
+            transform: scale(1.05);
+        }
+
+        .mirrors-list {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            overflow-y: auto;
+            max-height: 300px;
+            padding-right: 8px;
+        }
+
+        .mirrors-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .mirrors-list::-webkit-scrollbar-track {
+            background: #f5f5f5;
+            border-radius: 3px;
+        }
+
+        .mirrors-list::-webkit-scrollbar-thumb {
+            background: #ddd;
+            border-radius: 3px;
+        }
+
+        .mirrors-list::-webkit-scrollbar-thumb:hover {
+            background: #ccc;
+        }
+
+        .mirror-item {
+            background: #f8f8f8;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.2s ease;
+        }
+
+        .mirror-item:hover {
+            background: #f0f0f0;
+            border-color: #d0d0d0;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .mirror-input {
+            flex: 1;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 8px 12px;
+            color: #333;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .mirror-input::placeholder {
+            color: #999;
+        }
+
+        .mirror-input:focus {
+            border-color: #f50;
+            box-shadow: 0 0 0 2px rgba(245, 85, 0, 0.2);
+        }
+
+        .remove-btn {
+            background: #ff4444;
+            border: none;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .remove-btn:hover {
+            background: #ff6666;
+            transform: scale(1.05);
+        }
+
+        .actions {
+            margin-top: 24px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            flex: 1;
+            background: #f0f0f0;
+            border: 1px solid #ddd;
+            color: #333;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .btn:hover {
+            background: #e0e0e0;
+            border-color: #ccc;
+            transform: translateY(-1px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f50 69.93%, #d6bb00);
+            border: none;
+            color: white;
+            font-weight: 600;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #ff6600 69.93%, #e6cc00);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(245, 85, 0, 0.3);
+        }
+
+        .status {
+            margin-top: 16px;
+            padding: 12px;
+            background: #f8f8f8;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .status.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .status.success {
+            background: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+
+        .status.error {
+            background: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+
+        .example {
+            margin-top: 16px;
+            padding: 12px;
+            background: #f8f8f8;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 12px;
+            line-height: 1.4;
+            color: #666;
+        }
+
+        .example strong {
+            color: #333;
+        }
+
+        .footer {
+            text-align: center;
+            padding-bottom: 7px;
+        }
+
+        .author-link {
+            font-size: 11px;
+            color: #999;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .author-link:hover {
+            color: #666;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎬 Kinopoisker</h1>
+        </div>
+
+        <div class="mirrors-section">
+            <div class="section-title">
+                <span>Список зеркал</span>
+                <button class="add-btn" id="addMirror">+</button>
+            </div>
+
+            <div class="mirrors-list" id="mirrorsList">
+                <!-- Динамически заполняется -->
+            </div>
+
+            <div class="example">
+                <strong>Пример:</strong> kinopoisk.vip, kinopoisk.one, kinopoisk.cfd
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="btn" id="resetBtn">Сбросить</button>
+            <button class="btn btn-primary" id="saveBtn">Сохранить</button>
+        </div>
+
+        <div class="status" id="status"></div>
+        
+        <div class="footer">
+            <a href="https://github.com/vadenko" target="_blank" class="author-link">by Vadenko</a>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

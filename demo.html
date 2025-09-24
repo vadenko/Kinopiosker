@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Демонстрация Kinopoisker</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .demo-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+        }
+
+        .demo-section h2 {
+            color: #667eea;
+            margin-top: 0;
+            font-size: 20px;
+        }
+
+        .demo-section p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .feature-list li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #555;
+        }
+
+        .feature-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .installation-steps {
+            counter-reset: step-counter;
+        }
+
+        .installation-steps li {
+            counter-increment: step-counter;
+            margin-bottom: 15px;
+            padding-left: 40px;
+            position: relative;
+            color: #555;
+        }
+
+        .installation-steps li:before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: #667eea;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .note {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .popup-demo {
+            position: relative;
+            width: 320px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .popup-header {
+            background: black;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .popup-header span {
+            color: #f50;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .close-btn {
+            background: #333;
+            border: none;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .popup-content {
+            padding: 20px;
+        }
+
+        .mirror-item {
+            background: #f8f8f8;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            padding: 12px 16px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .mirror-link {
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .go-btn {
+            background: linear-gradient(135deg, #f50 69.93%, #d6bb00);
+            border: none;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .file-tree {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 Kinopoisker</h1>
+        
+        <div class="demo-section">
+            <h2>О расширении</h2>
+            <p>Это расширение для браузера Chrome, которое показывает "зеркала" Kinopoisk на страницах фильмов. Расширение автоматически определяет ID фильма и предлагает альтернативные домены для доступа к сайту.</p>
+            
+            <ul class="feature-list">
+                <li>Работает только на сайте https://www.kinopoisk.ru</li>
+                <li>Автоматически определяет страницы фильмов по URL</li>
+                <li>Показывает всплывающее окно справа сверху</li>
+                <li>Позволяет настраивать список зеркал в настройках</li>
+                <li>Современный дизайн с анимациями</li>
+                <li>Кнопка "Перейти" для открытия зеркала в новой вкладке</li>
+            </ul>
+        </div>
+
+        <div class="demo-section">
+            <h2>Как это работает</h2>
+            <p>Когда вы переходите на страницу фильма на Kinopoisk (например, https://www.kinopoisk.ru/film/123456/), расширение:</p>
+            
+            <ol class="installation-steps">
+                <li>Определяет ID фильма из URL (в примере это 123456)</li>
+                <li>Загружает настроенные зеркала из хранилища</li>
+                <li>Создает ссылки вида: https://www.зеркало.ru/film/ID/</li>
+                <li>Показывает всплывающее окно со списком зеркал</li>
+            </ol>
+        </div>
+
+        <div class="demo-section">
+            <h2>Демонстрация всплывающего окна</h2>
+            <p>Вот как выглядит всплывающее окно с зеркалами:</p>
+            
+            <div class="popup-demo">
+                <div class="popup-header">
+                    <span>Зеркала Кинопоиска</span>
+                    <button class="close-btn">×</button>
+                </div>
+                <div class="popup-content">
+                    <div class="mirror-item">
+                        <a href="#" class="mirror-link">kinopoisk.vip</a>
+                        <button class="go-btn">Перейти</button>
+                    </div>
+                    <div class="mirror-item">
+                        <a href="#" class="mirror-link">kinopoisk.film</a>
+                        <button class="go-btn">Перейти</button>
+                    </div>
+                    <div class="mirror-item">
+                        <a href="#" class="mirror-link">kinopoisk.one</a>
+                        <button class="go-btn">Перейти</button>
+                    </div>
+                    <div class="mirror-item">
+                        <a href="#" class="mirror-link">kinopoisk.cfd</a>
+                        <button class="go-btn">Перейти</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>Установка расширения</h2>
+            
+            <ol class="installation-steps">
+                <li>Распакуйте содержимое расширения в папку куда-нибудь</li>
+                <li>Откройте Chrome и перейдите на chrome://extensions/</li>
+                <li>Включите "Режим разработчика" в правом верхнем углу</li>
+                <li>Нажмите "Загрузить распакованное расширение"</li>
+                <li>Выберите папку с файлами расширения</li>
+            </ol>
+
+        </div>
+
+        <div class="demo-section">
+            <h2>Структура файлов</h2>
+            <div class="file-tree">
+├── manifest.json      # Манифест расширения<br>
+├── content.js         # Основной скрипт<br>
+├── styles.css         # Стили для всплывающего окна<br>
+├── popup.html         # HTML настроек расширения<br>
+├── popup.js           # JavaScript настроек<br>
+├── icon16.png         # Иконка 16x16<br>
+├── icon48.png         # Иконка 48x48<br>
+├── icon128.png        # Иконка 128x128<br>
+└── README.md          # Инструкция по установке
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>Настройка зеркал</h2>
+            <p>Для настройки зеркал:</p>
+            
+            <ol class="installation-steps">
+                <li>Нажмите на иконку расширения в панели браузера</li>
+                <li>В открывшемся окне вы увидите список текущих зеркал</li>
+                <li>Добавляйте, удаляйте или редактируйте зеркала по вашему усмотрению</li>
+                <li>Нажмите "Сохранить" для применения изменений</li>
+                <li>Обновите страницу Kinopoisk чтобы увидеть изменения</li>
+            </ol>
+
+            <div class="note">
+                <strong>Подсказка:</strong> Вы можете использовать кнопку "Сбросить" чтобы вернуть настройки по умолчанию.
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>Технические детали</h2>
+            <p>Расширение использует современный Manifest V3 API:</p>
+            
+            <div class="code-block">
+{
+  "manifest_version": 3,
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["https://www.kinopoisk.ru/*"],
+  "content_scripts": [{
+    "matches": ["https://www.kinopoisk.ru/film/*"],
+    "js": ["content.js"],
+    "css": ["styles.css"]
+  }]
+}
+            </div>
+            
+            <p>Все настройки сохраняются в chrome.storage.sync, что позволяет синхронизировать их между устройствами.</p>
+        </div>
+    </div>
+</body>
+</html>
